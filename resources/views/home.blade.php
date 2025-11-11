@@ -39,14 +39,14 @@
         <div class="flex justify-center space-x-4 mb-8">
             <a href="{{ route('home') }}" class="px-6 py-2 bg-black text-white rounded-full">ALL</a>
             <a href="{{ route('man') }}" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300">MAN</a>
-            <a href="#" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300">WOMEN</a>
+            <a href="{{ route('women') }}" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300">WOMEN</a>
             <a href="#" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300">KIDS</a>
         </div>
 
         <!-- Products Grid -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
             @foreach($products as $product)
-            <div class="group">
+            <a href="{{ route('product.show', ['id' => $product['id']]) }}" class="group block">
                 <div class="aspect-w-1 aspect-h-1 bg-gray-200 rounded-lg overflow-hidden">
                     <img src="{{ asset('images/' . $product['image']) }}" 
                          alt="{{ $product['name'] }}" 
@@ -56,7 +56,7 @@
                     <h3 class="text-sm text-gray-700">{{ $product['name'] }}</h3>
                     <p class="mt-1 text-sm font-medium text-gray-900">Rp {{ number_format($product['price'], 0, ',', '.') }}</p>
                 </div>
-            </div>
+            </a>
             @endforeach
         </div>
 @endsection

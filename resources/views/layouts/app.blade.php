@@ -40,9 +40,9 @@
 
                 <!-- Right side buttons -->
                 <div class="flex items-center space-x-4">
-                    <button class="text-gray-900 hover:text-gray-700">
+                    <a href="{{ route('cart') }}" class="text-gray-900 hover:text-gray-700" title="Keranjang">
                         <i class="fas fa-shopping-cart text-xl"></i>
-                    </button>
+                    </a>
                     <div class="relative">
                         <button id="profileButton" class="text-gray-900 hover:text-gray-700">
                             <i class="fas fa-user text-xl"></i>

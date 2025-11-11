@@ -23,7 +23,8 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->remember)) {
             $request->session()->regenerate();
-            return redirect()->intended('/dashboard');
+            // Redirect to the named 'home' route after successful login
+            return redirect()->intended(route('home'));
         }
 
         return back()->withErrors([
@@ -36,7 +37,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect('/');
+    return redirect()->route('login');
     }
 
     /**
@@ -59,6 +60,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect('/');
+        // After registration, redirect to the home page as well
+        return redirect()->route('home');
     }
 }
