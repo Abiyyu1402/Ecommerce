@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Product;
 
 class HomeController extends Controller
 {
@@ -29,13 +30,15 @@ class HomeController extends Controller
     }
 
     /**
-     * Show the 'Women' product page.
+     * Show the 'Woman' product page.
      */
     public function women()
     {
         $all = $this->allProducts();
+        // Filter by category 'women' or gender 'women' (for backward compatibility)
         $products = array_values(array_filter($all, function ($p) {
-            return isset($p['gender']) && $p['gender'] === 'women';
+            return (isset($p['category']) && $p['category'] === 'women') || 
+                   (isset($p['gender']) && $p['gender'] === 'women');
         }));
         return view('women', compact('products'));
     }
@@ -54,18 +57,52 @@ class HomeController extends Controller
     {
         // Only show products intended for the 'man' collection.
         $all = $this->allProducts();
+        // Filter by category 'man' or gender 'man' (for backward compatibility)
         $products = array_values(array_filter($all, function ($p) {
-            return isset($p['gender']) && $p['gender'] === 'man';
+            return (isset($p['category']) && $p['category'] === 'man') || 
+                   (isset($p['gender']) && $p['gender'] === 'man');
         }));
-
         return view('man', compact('products'));
     }
 
     /**
-     * Return the sample products array.
+     * Show the 'Kids' product page.
+     */
+    public function kids()
+    {
+        // Only show products intended for the 'kids' collection.
+        $all = $this->allProducts();
+        // Filter by category 'kids'
+        $products = array_values(array_filter($all, function ($p) {
+            return isset($p['category']) && $p['category'] === 'kids';
+        }));
+        return view('kids', compact('products'));
+    }
+
+    /**
+     * Get products from database with fallback to sample data.
      */
     protected function allProducts()
     {
+        // Get active products from database
+        $dbProducts = Product::where('is_active', true)->get(['id', 'name', 'price', 'image', 'category', 'description'])->toArray();
+        
+        // If database has products, return them
+        if (!empty($dbProducts)) {
+            // Format database products to match the expected structure
+            return array_map(function($product) {
+                return [
+                    'id' => $product['id'],
+                    'name' => $product['name'],
+                    'price' => (int)$product['price'],
+                    'image' => $product['image'] ?: 'default.png',
+                    'category' => $product['category'] ?: 'shoes',
+                    'description' => $product['description'] ?: 'No description available',
+                ];
+            }, $dbProducts);
+        }
+        
+        // Fallback to sample products if database is empty
         return [
             [
                 'id' => 1,
@@ -73,9 +110,7 @@ class HomeController extends Controller
                 'price' => 1200000,
                 'image' => 'sepatu1.jpg',
                 'category' => 'shoes',
-                'gender' => 'man',
                 'description' => 'Sepatu futsal dengan sol tahan aus dan desain yang mendukung kontrol bola maksimal.',
-                'sizes' => [39,40,41,42,43]
             ],
             [
                 'id' => 2,
@@ -83,9 +118,7 @@ class HomeController extends Controller
                 'price' => 2000000,
                 'image' => 'sepatu2.png',
                 'category' => 'shoes',
-                'gender' => 'man',
                 'description' => 'Boots firm ground yang dirancang untuk traksi optimal pada permukaan keras.',
-                'sizes' => [40,41,42,43,44]
             ],
             [
                 'id' => 3,
@@ -93,9 +126,7 @@ class HomeController extends Controller
                 'price' => 750000,
                 'image' => 'sepatu3.png',
                 'category' => 'shoes',
-                'gender' => 'man',
                 'description' => 'Ringan dan responsif, cocok untuk lari sehari-hari dan latihan ringan.',
-                'sizes' => [38,39,40,41,42]
             ],
             [
                 'id' => 4,
@@ -103,59 +134,39 @@ class HomeController extends Controller
                 'price' => 950000,
                 'image' => 'sepatu4.png',
                 'category' => 'shoes',
-                'gender' => 'man',
                 'description' => 'Desain indoor yang nyaman dengan grip yang baik untuk lapangan dalam ruangan.',
-                'sizes' => [39,40,41,42]
             ],
-                 [
-                     'id' => 5,
-                     'name' => 'SEPATU ADIDAS 20th CENTURY FOX HOME ALONE GRAND COURT',
-                     'price' => 1100000,
-                     'image' => 'sepatu5.png',
-                     'category' => 'shoes',
-                     'gender' => 'women',
-                     'description' => 'Sepatu kasual bergaya retro, cocok untuk penampilan sehari-hari.',
-                     'sizes' => [36,37,38,39,40]
-                 ],
-                 [
-                     'id' => 6,
-                     'name' => 'Sepatu Lifestyle Court Comfort Grand Court Cloudfoam',
-                     'price' => 880000,
-                     'image' => 'sepatu6.png',
-                     'category' => 'shoes',
-                     'gender' => 'women',
-                     'description' => 'Boots ringan dan nyaman untuk pertandingan indoor.',
-                     'sizes' => [36,37,38,39]
-                     ],
-                [
+            [
+                'id' => 5,
+                'name' => 'SEPATU ADIDAS 20th CENTURY FOX HOME ALONE GRAND COURT',
+                'price' => 1100000,
+                'image' => 'sepatu5.png',
+                'category' => 'shoes',
+                'description' => 'Sepatu kasual bergaya retro, cocok untuk penampilan sehari-hari.',
+            ],
+            [
+                'id' => 6,
+                'name' => 'Sepatu Lifestyle Court Comfort Grand Court Cloudfoam',
+                'price' => 880000,
+                'image' => 'sepatu6.png',
+                'category' => 'shoes',
+                'description' => 'Boots ringan dan nyaman untuk pertandingan indoor.',
+            ],
+            [
                 'id' => 7,
                 'name' => 'Sepatu Harden Volume 9',
                 'price' => 2600000,
                 'image' => 'sepatu7.png',
                 'category' => 'shoes',
-                'gender' => 'women',
                 'description' => 'Sepatu performa dengan teknologi Lightstrike untuk pergerakan ringan.',
-                'sizes' => [36,37,38,39]
-                ],
-                 [
+            ],
+            [
                 'id' => 8,
                 'name' => 'Ultimashow Shoes',
                 'price' => 760000,
                 'image' => 'sepatu8.png',
                 'category' => 'shoes',
-                'gender' => 'women',
                 'description' => 'Running shoes for speed and stability',
-                'sizes' => [36,37,38,39]
-                 ],
-                 [
-                'id' => 8,
-                'name' => 'Ultimashow Shoes',
-                'price' => 760000,
-                'image' => 'sepatu8.png',
-                'category' => 'shoes',
-                'gender' => 'man',
-                'description' => 'Running shoes for speed and stability',
-                'sizes' => [36,37,38,39]
             ]
         ];
     }

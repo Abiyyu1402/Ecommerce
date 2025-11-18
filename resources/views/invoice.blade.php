@@ -49,7 +49,13 @@
             @foreach($order['items'] as $key => $item)
                 <div class="flex items-center justify-between py-2 border-b">
                     <div class="flex items-center">
-                        <img src="{{ asset('images/' . $item['image']) }}" class="w-16 h-16 object-cover rounded mr-3" alt="{{ $item['name'] }}">
+                        @if($item['image'] && file_exists(public_path($item['image'])))
+                            <img src="{{ asset($item['image']) }}" class="w-16 h-16 object-cover rounded mr-3" alt="{{ $item['name'] }}">
+                        @else
+                            <div class="w-16 h-16 bg-gray-200 rounded mr-3 flex items-center justify-center">
+                                <i class="fas fa-image text-gray-400"></i>
+                            </div>
+                        @endif
                         <div>
                             <div class="font-medium">{{ $item['name'] }}</div>
                             <div class="text-sm text-gray-600">Size: {{ $item['size'] ?? '-' }}</div>

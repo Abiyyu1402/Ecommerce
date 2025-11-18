@@ -50,14 +50,23 @@
                         <div id="profileDropdown" class="dropdown-menu">
                             <div class="py-2">
                                 @auth
-                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Profile</a>
-                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">My Orders</a>
-                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Settings</a>
+                                    @if(auth()->user()->is_admin)
+                                        <a href="{{ route('admin.dashboard') }}" class="block px-4 py-2 text-sm text-blue-700 font-bold hover:bg-blue-50">
+                                            <i class="fas fa-crown mr-2"></i>Admin Panel
+                                        </a>
+                                        <hr class="my-1">
+                                    @endif
+                                    <a href="{{ route('customer.orders') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        <i class="fas fa-receipt mr-2"></i>My Orders
+                                    </a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        <i class="fas fa-cog mr-2"></i>Settings
+                                    </a>
                                     <hr class="my-1">
                                     <form method="POST" action="{{ route('logout') }}">
                                         @csrf
-                                        <button type="submit" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                                            Sign Out
+                                        <button type="submit" class="block w-full text-left px-4 py-2 text-sm text-red-700 hover:bg-red-50">
+                                            <i class="fas fa-sign-out-alt mr-2"></i>Sign Out
                                         </button>
                                     </form>
                                 @else

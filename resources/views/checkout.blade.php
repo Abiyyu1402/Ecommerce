@@ -50,7 +50,13 @@
 
         <!-- Product box -->
         <div class="border rounded-lg p-3 mb-4 flex items-center">
-            <img src="{{ asset('images/' . $product['image']) }}" alt="{{ $product['name'] }}" class="w-20 h-20 object-cover rounded mr-3">
+            @if($product['image'] && file_exists(public_path($product['image'])))
+                <img src="{{ asset($product['image']) }}" alt="{{ $product['name'] }}" class="w-20 h-20 object-cover rounded mr-3">
+            @else
+                <div class="w-20 h-20 bg-gray-200 rounded mr-3 flex items-center justify-center">
+                    <i class="fas fa-image text-gray-400"></i>
+                </div>
+            @endif
             <div class="flex-1">
                 <div class="text-sm font-medium">{{ $product['name'] }}</div>
                 <div class="text-xs text-gray-500">Man's Shoes</div>
@@ -114,7 +120,13 @@
     <div class="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
         <h2 class="text-2xl font-bold mb-6 text-center">Checkout</h2>
         <div class="flex items-center mb-6">
-            <img src="{{ asset('images/' . $product['image']) }}" alt="{{ $product['name'] }}" class="w-20 h-20 object-cover rounded-lg mr-4 border">
+            @if($product['image'] && file_exists(public_path($product['image'])))
+                <img src="{{ asset($product['image']) }}" alt="{{ $product['name'] }}" class="w-20 h-20 object-cover rounded-lg mr-4 border">
+            @else
+                <div class="w-20 h-20 bg-gray-200 rounded-lg mr-4 border flex items-center justify-center">
+                    <i class="fas fa-image text-gray-400"></i>
+                </div>
+            @endif
             <div>
                 <div class="font-semibold text-lg mb-1">{{ $product['name'] }}</div>
                 <div class="text-xs text-gray-500 mb-1">{{ $product['gender'] === 'man' ? "Man's Shoes" : "Women's Shoes" }}</div>

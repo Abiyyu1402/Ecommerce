@@ -23,7 +23,13 @@
         <div class="w-full max-w-md">
             @forelse($cart as $key => $item)
                 <div class="flex items-center border rounded-lg p-3 mb-4 bg-white hover:bg-gray-50 transition">
-                    <img src="{{ asset('images/' . $item['image']) }}" alt="{{ $item['name'] }}" class="w-20 h-20 object-cover rounded-md mr-3">
+                    @if($item['image'] && file_exists(public_path($item['image'])))
+                        <img src="{{ asset($item['image']) }}" alt="{{ $item['name'] }}" class="w-20 h-20 object-cover rounded-md mr-3">
+                    @else
+                        <div class="w-20 h-20 bg-gray-200 rounded-md mr-3 flex items-center justify-center">
+                            <i class="fas fa-image text-gray-400"></i>
+                        </div>
+                    @endif
                     <div class="flex-1">
                         <div class="font-semibold text-base">{{ $item['name'] }}</div>
                         <div class="text-xs text-gray-500">Size: {{ $item['size'] }}</div>

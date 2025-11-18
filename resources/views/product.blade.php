@@ -4,11 +4,17 @@
 <div class="max-w-4xl mx-auto py-8 px-4">
     <div class="bg-white rounded-lg shadow p-6 flex flex-col md:flex-row gap-6">
         <div class="md:w-1/2">
-            <img src="{{ asset('images/' . $product['image']) }}" alt="{{ $product['name'] }}" class="w-full h-auto rounded-lg object-cover">
+            @if($product['image'] && file_exists(public_path($product['image'])))
+                <img src="{{ asset($product['image']) }}" alt="{{ $product['name'] }}" class="w-full h-auto rounded-lg object-cover">
+            @else
+                <div class="w-full h-96 bg-gray-200 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-image text-gray-400 text-5xl"></i>
+                </div>
+            @endif
         </div>
         <div class="md:w-1/2">
             <h1 class="text-2xl font-bold mb-2">{{ $product['name'] }}</h1>
-            <p class="text-sm text-gray-500 mb-4">{{ $product['category'] ?? 'Product' }} &middot; {{ $product['gender'] === 'man' ? "Men" : "Women" }}</p>
+            <p class="text-sm text-gray-500 mb-4">{{ $product['category'] ?? 'Product' }} @if(isset($product['gender'])) &middot; {{ $product['gender'] === 'man' ? "Men" : "Women" }}@endif</p>
             <div class="text-xl font-semibold mb-4">Rp {{ number_format($product['price'], 0, ',', '.') }}</div>
             <p class="text-gray-700 mb-4">{{ $product['description'] ?? 'Deskripsi produk belum tersedia.' }}</p>
 

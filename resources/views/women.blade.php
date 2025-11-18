@@ -29,7 +29,7 @@
             <a href="{{ route('home') }}" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300">ALL</a>
             <a href="{{ route('man') }}" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300">MAN</a>
             <a href="{{ route('women') }}" class="px-6 py-2 bg-black text-white rounded-full">WOMEN</a>
-            <a href="#" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300">KIDS</a>
+            <a href="{{ route('kids') }}" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300">KIDS</a>
         </div>
 
         <!-- Products Grid -->
@@ -37,9 +37,15 @@
             @foreach($products as $product)
             <a href="{{ route('product.show', ['id' => $product['id']]) }}" class="group block">
                 <div class="aspect-w-1 aspect-h-1 bg-gray-200 rounded-lg overflow-hidden">
-                    <img src="{{ asset('images/' . $product['image']) }}" 
-                         alt="{{ $product['name'] }}" 
-                         class="w-full h-full object-cover object-center group-hover:opacity-75">
+                    @if($product['image'] && file_exists(public_path($product['image'])))
+                        <img src="{{ asset($product['image']) }}" 
+                             alt="{{ $product['name'] }}" 
+                             class="w-full h-full object-cover object-center group-hover:opacity-75">
+                    @else
+                        <div class="w-full h-full flex items-center justify-center bg-gray-300">
+                            <i class="fas fa-image text-gray-500 text-3xl"></i>
+                        </div>
+                    @endif
                 </div>
                 <div class="mt-4">
                     <h3 class="text-sm text-gray-700">{{ $product['name'] }}</h3>

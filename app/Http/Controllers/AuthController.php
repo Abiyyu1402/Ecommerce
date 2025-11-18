@@ -23,7 +23,14 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->remember)) {
             $request->session()->regenerate();
-            // Redirect to the named 'home' route after successful login
+            
+            // Check if user is admin and redirect accordingly
+            $user = Auth::user();
+            if ($user->is_admin) {
+                return redirect()->intended(route('admin.dashboard'));
+            }
+            
+            // Redirect to home for regular users
             return redirect()->intended(route('home'));
         }
 
